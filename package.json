@@ -1,0 +1,9 @@
+{
+  "name": "stage-cue",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Consecutive lesson timers driven by a JSON rundown.",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

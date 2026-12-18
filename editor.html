@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f201b" />
+    <meta
+      name="description"
+      content="Build a lesson rundown with stages, timings, and multi-line notes."
+    />
+    <title>Stage Cue · Lesson builder</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="editor.css" />
+    <script src="editor.js" defer></script>
+  </head>
+  <body class="editor-page">
+    <header class="console editor-header">
+      <div class="console__top">
+        <a class="brand" href="index.html">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <div>
+            <h1 class="brand__name">Stage Cue</h1>
+            <p class="brand__tagline">Lesson builder</p>
+          </div>
+        </a>
+
+        <div class="console__actions">
+          <a class="btn btn--ghost" href="index.html">Back to timers</a>
+        </div>
+      </div>
+
+      <div class="editor-summary" aria-live="polite">
+        <div class="editor-summary__item">
+          <span class="editor-summary__label">Stages</span>
+          <strong class="editor-summary__value" id="stageCount">0</strong>
+        </div>
+        <div class="editor-summary__item">
+          <span class="editor-summary__label">Total minutes</span>
+          <strong class="editor-summary__value" id="totalMinutes">0 min</strong>
+        </div>
+      </div>
+    </header>
+
+    <main class="editor">
+      <section class="editor-intro">
+        <p class="editor-kicker">Lesson builder</p>
+        <h2>Shape the rundown</h2>
+        <p>
+          Add stages, give each one a name and duration, and write the notes that will appear
+          during the lesson. Nothing is stored until you save.
+        </p>
+      </section>
+
+      <div class="editor-title">
+        <label class="field field--lesson-title">
+          <span>Lesson title</span>
+          <input
+            id="lessonTitle"
+            name="lessonTitle"
+            type="text"
+            placeholder="e.g. CELTA Teaching Practice"
+            autocomplete="off"
+          />
+        </label>
+      </div>
+
+      <div class="editor-stages" id="stageList"></div>
+
+      <p class="editor-empty" id="emptyState">
+        No stages yet. Press <strong>+ Add stage</strong> to start building the lesson.
+      </p>
+
+      <div class="editor-toolbar">
+        <button class="btn btn--add" id="addStageButton" type="button">
+          <span aria-hidden="true">+</span>
+          Add stage
+        </button>
+      </div>
+    </main>
+
+    <footer class="editor-save">
+      <div class="editor-save__inner">
+        <p class="editor-save__status" id="saveStatus" role="status" aria-live="polite"></p>
+        <button class="btn btn--primary" id="saveButton" type="button" disabled>
+          Save lesson
+        </button>
+      </div>
+    </footer>
+
+    <dialog class="dialog" id="saveDialog" aria-labelledby="saveTitle">
+      <form method="dialog" class="dialog__form dialog__form--save">
+        <p class="dialog__kicker">Save the lesson</p>
+        <h2 class="dialog__title" id="saveTitle">Store this rundown?</h2>
+        <p class="dialog__copy" id="saveSummary"></p>
+        <p class="dialog__copy dialog__copy--note" id="saveDestination"></p>
+        <div class="dialog__actions">
+          <button class="btn btn--quiet" value="cancel" autofocus>Keep editing</button>
+          <button class="btn btn--confirm" value="confirm">Save lesson</button>
+        </div>
+      </form>
+    </dialog>
+
+    <template id="stageTemplate">
+      <article class="editor-stage">
+        <div class="editor-stage__top">
+          <span class="editor-stage__number"></span>
+          <button
+            class="editor-stage__remove"
+            type="button"
+            aria-label="Remove this stage"
+          >
+            Remove
+          </button>
+        </div>
+
+        <div class="editor-stage__grid">
+          <label class="field field--name">
+            <span>Stage name</span>
+            <input
+              type="text"
+              data-field="title"
+              name="title"
+              placeholder="e.g. Lead-in"
+              autocomplete="off"
+            />
+          </label>
+
+          <label class="field field--minutes">
+            <span>Minutes</span>
+            <input
+              type="number"
+              data-field="minutes"
+              name="minutes"
+              min="0"
+              step="1"
+              inputmode="numeric"
+              value="0"
+            />
+          </label>
+
+          <label class="field field--seconds">
+            <span>Seconds</span>
+            <input
+              type="number"
+              data-field="seconds"
+              name="seconds"
+              min="0"
+              max="59"
+              step="1"
+              inputmode="numeric"
+              value="0"
+            />
+          </label>
+        </div>
+
+        <label class="field field--notes">
+          <span>Notes</span>
+          <textarea
+            data-field="notes"
+            name="notes"
+            rows="8"
+            placeholder="Write the stage notes here. Line breaks are preserved."
+          ></textarea>
+        </label>
+      </article>
+    </template>
+
+    <noscript>
+      <p class="noscript">Stage Cue needs JavaScript to build the lesson.</p>
+    </noscript>
+  </body>
+</html>

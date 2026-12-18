@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+*.log
+
+# Personal lesson storage and notes
+lessons/*
+!lessons/.gitkeep
+timers.json
+
+.DS_Store

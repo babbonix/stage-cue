@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f201b" />
+    <meta
+      name="description"
+      content="Consecutive lesson timers with a whole-lesson countdown and stage-by-stage progress."
+    />
+    <title>Stage Cue · Lesson timers</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="console">
+      <div class="console__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true"></span>
+          <div>
+            <h1 class="brand__name">Stage Cue</h1>
+            <p class="brand__tagline">Consecutive timers for the lesson</p>
+          </div>
+        </div>
+
+        <div class="console__actions">
+          <button class="btn btn--primary" id="startButton" type="button" disabled>
+            Start lesson
+          </button>
+          <button class="btn btn--ghost" id="resetButton" type="button" disabled>
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div class="lesson-bar">
+        <label class="lesson-select">
+          <span>Lesson</span>
+          <select id="lessonSelect" aria-label="Select a lesson" disabled>
+            <option value="">Loading lessons…</option>
+          </select>
+        </label>
+
+        <div class="lesson-bar__actions">
+          <a class="btn btn--ghost" id="editLessonLink" href="editor.html">Edit lesson</a>
+          <a class="btn btn--ghost" id="createLessonLink" href="editor.html?new=1">
+            Create new lesson
+          </a>
+        </div>
+      </div>
+
+      <div class="console__reading">
+        <div class="console__meter">
+          <div class="console__label">
+            <span>Whole lesson</span>
+            <span class="console__status" id="lessonStatus" role="status" aria-live="polite">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span id="lessonStatusText">Loading</span>
+            </span>
+          </div>
+          <p class="console__clock" id="totalClock" aria-live="off">0:00:00</p>
+          <div class="console__progress">
+            <div
+              class="bar bar--total"
+              id="totalBar"
+              role="progressbar"
+              aria-label="Whole lesson remaining"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+            >
+              <span class="bar__fill" id="totalBarFill"></span>
+              <span class="bar__tick" style="left: 50%"></span>
+              <span class="bar__tick" style="left: 25%"></span>
+              <span class="bar__tick" style="left: 10%"></span>
+            </div>
+            <div class="console__progress-meta">
+              <span id="totalElapsed">Waiting for the rundown</span>
+              <span id="totalPercent">100% remaining</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="console__meter">
+          <div class="console__label">
+            <span>Current stage</span>
+            <span class="console__stage-name" id="currentStageName">Loading</span>
+          </div>
+          <p class="console__clock" id="currentClock" aria-live="off">0:00</p>
+          <div class="console__progress">
+            <div
+              class="bar bar--stage"
+              id="currentBar"
+              role="progressbar"
+              aria-label="Current stage remaining"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="100"
+            >
+              <span class="bar__fill" id="currentBarFill"></span>
+              <span class="bar__tick" style="left: 50%"></span>
+              <span class="bar__tick" style="left: 25%"></span>
+              <span class="bar__tick" style="left: 10%"></span>
+            </div>
+            <div class="console__progress-meta">
+              <span id="currentPlanned">Planned 0:00</span>
+              <span id="currentPercent">100% remaining</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="stages" id="stages" aria-busy="true">
+      <div class="loading" id="loadingState">
+        <span class="loading__line" aria-hidden="true"></span>
+        <p>Loading the lesson rundown…</p>
+      </div>
+    </main>
+
+    <footer class="colophon">
+      <p>
+        Lessons and their notes are stored per lesson under <code>lessons/</code>. Use the lesson
+        menu to switch rundowns.
+      </p>
+      <p>Stages run in order. Pause whenever the room needs a moment.</p>
+    </footer>
+
+    <dialog class="dialog" id="resetDialog" aria-labelledby="resetTitle">
+      <form method="dialog" class="dialog__form">
+        <p class="dialog__kicker">Reset the rundown</p>
+        <h2 class="dialog__title" id="resetTitle">Start the lesson over?</h2>
+        <p class="dialog__copy">
+          Every timer goes back to its full duration and the lesson returns to the first stage.
+          This cannot be undone.
+        </p>
+        <div class="dialog__actions">
+          <button class="btn btn--quiet" value="cancel" autofocus>Keep timers</button>
+          <button class="btn btn--danger" value="confirm">Reset everything</button>
+        </div>
+      </form>
+    </dialog>
+
+    <noscript>
+      <p class="noscript">Stage Cue needs JavaScript to run the timers.</p>
+    </noscript>
+  </body>
+</html>
